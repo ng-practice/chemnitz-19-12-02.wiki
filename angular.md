@@ -41,7 +41,7 @@
 - Replace the existing template with your component
   ```html
   <!-- app.component.html -->
-  <ws-todo-checker></ws-todo-checker>
+  <dws-todo-checker></dws-todo-checker>
   ```
 - Finally, have a look at your browser. Your component should be displayed.
 
@@ -93,8 +93,8 @@ Let's bring some color into our App. 🎨
 - Define an `@Output` called `toggle` and initialize it with an `EventEmitter`
 - Make `toggle` emit whenever the `change`-Event of the checkbox is fired
 - Open `app.component.ts`
-- Make the `AppCompoenent` pass a todo-Object (with `text` and `isDone`) to the `<ws-todo-checker>` using the property-binding
-- Handle the `toggle`-Event of `ws-todo-checker` by showing an `alert`-Window displaying the respective `todo` whenever the event is fired
+- Make the `AppCompoenent` pass a todo-Object (with `text` and `isDone`) to the `<dws-todo-checker>` using the property-binding
+- Handle the `toggle`-Event of `dws-todo-checker` by showing an `alert`-Window displaying the respective `todo` whenever the event is fired
 
 ### Hints
 
@@ -112,10 +112,10 @@ this.toggle.emit(/* ... */);
 
 ```html
 <!-- Property binding -->
-<ws-todo-checker [todo]="...">
+<dws-todo-checker [todo]="...">
 
 <!-- Event binding -->
-<ws-todo-checker (toggle)="notify($event)" >
+<dws-todo-checker (toggle)="notify($event)" >
 ```
 
 ## Multiply your components
@@ -128,11 +128,11 @@ this.toggle.emit(/* ... */);
 ### Hints
 
 ```html
-<ws-todo-checker
+<dws-todo-checker
   [todo]="todo"
   (toggle)="checkOrUncheckTodo($event)"
   *ngFor="let todo of todos"
-><ws-todo-checker>
+><dws-todo-checker>
 ```
 
 ```typescript
@@ -194,7 +194,7 @@ checkOrUncheckTodo(todoForUpdate) {
 - Furthermore the property `isDone` should initially be set to `false`.
 - Open `app.component.html`
 - Handle the `create`-Event and add the provided `Todo` to the existing colleciton `todos`
-- Every time you enter a new todo the list of `<ws-todo-checker>` should automatically grow.
+- Every time you enter a new todo the list of `<dws-todo-checker>` should automatically grow.
 
 ## Extract a feature module
 
@@ -227,7 +227,7 @@ export class TodosModule {}
 
 ```html
 <!-- app.component.html -->
-<ws-todos></ws-todos>
+<dws-todos></dws-todos>
 ```
 
 ## Create your 1st service
@@ -384,7 +384,7 @@ sink.unsubscribe();
 * Import `AppRoutingModule` in AppModule
 * use `router-outlet` to show todos in `app.component.html`
 
-> 💡 If your todos are shown 2 times, try removing the direct view child (`ws-todos`).
+> 💡 If your todos are shown 2 times, try removing the direct view child (`dws-todos`).
 
 ### Hints
 
@@ -401,7 +401,7 @@ const routes: Routes = [
 * Configure route `{ path: 'todos/:query', component: TodosComponent }` in `TodosRoutingModule` 
 * Change AppRoutingModule routes to `[{ path: '', pathMatch: 'full', redirectTo: 'todos/all' }]`
 * Create a todos navigation component called `todos-link-navigation` as part of `TodosModule` (see hints for html content): `ng generate component todos/todos-link-navigation`
-* Add the `<ws-todos-link-navigation></ws-todos-link-navigation>` to `todos.component.html`
+* Add the `<dws-todos-link-navigation></dws-todos-link-navigation>` to `todos.component.html`
 * Extend the `query()` method of `todos.service.ts` to accept an optional string parameter for filtering the results:
 ```ts
 query(param?: string): Observable<Todo[]> {
