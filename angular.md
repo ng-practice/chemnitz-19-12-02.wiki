@@ -373,6 +373,26 @@ sink.add(/* ... */);
 sink.unsubscribe();
 ```
 
+## Replace your add-form with Reactive Forms
+* import `ReactiveFormsModue` in TodosModule
+* create your `FormGroup` in todo-quick-add.component.ts
+* bind the `FormGroup` to the template in todo-quick-add.component.html
+  * make sure, everything works like before
+* add Validators to the `text-input`
+* disable save, when the form is `invalid` (e.g. required field, min-length)
+
+### Hints
+```ts
+text: new FormControl(<initial Value>, Validators);
+```
+
+```html
+<button [disabled]="form.invalid">
+```
+https://angular.io/guide/reactive-forms#step-2-associating-the-formgroup-model-and-view
+https://angular.io/guide/reactive-forms#simple-form-validation
+
+
 ## Set up Routing
 
 * Create an `AppRoutingModule` that
@@ -435,6 +455,37 @@ this.route.paramMap
     >
   </li>
 </ul>
+```
+
+## Create a Route Guard
+* `ng g guard shared/is-admin`
+* add an `AdminComponent` with content of your choice inside an `AdminModule` and import it to the AppModule
+* add a route to your `AppRouterModule`s configuration
+* protect the route with a guard 
+
+
+### Hints
+```
+@Injectable({ 
+  providedIn: 'root' 
+})
+export class IsAdminGuard implements CanActivate {
+  canActivate(/* */) {
+    // Your guard have to be here
+    // get the implementation details from your IDE
+  }
+}
+```
+
+```
+// open a confirm dialog
+const result = confirm("Are you really an admin?"); 
+  if (result == true) { 
+    // isAdmin 
+  } else { 
+    // is not an admin 
+  } 
+
 ```
 
 ## Lazy Loading
