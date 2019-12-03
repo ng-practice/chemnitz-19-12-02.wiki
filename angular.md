@@ -394,6 +394,24 @@ https://angular.io/guide/reactive-forms#step-2-associating-the-formgroup-model-a
 https://angular.io/guide/reactive-forms#simple-form-validation
 
 
+
+## Display the index of a todo in the list
+* This can be done using _content projection_
+* render the index between the HTML tags of your `TodoCheckComponent`
+* place the content in front of the todo
+
+### Hints
+
+```
+// todos.component.ts
+<wsd-todo-checker>{{(index+1) + '. '}}</wsd-todo-checker>
+```
+
+```
+// todo-checker.component.ts
+<ng-content></ng-content> <!-- your content is displayed here -->
+```
+
 ## Set up Routing
 
 * Create an `AppRoutingModule` that
@@ -471,7 +489,7 @@ this.route.paramMap
   providedIn: 'root' 
 })
 export class IsAdminGuard implements CanActivate {
-  canActivate(/* */) {
+  canActivate(/** */) {
     // Your guard have to be here
     // get the implementation details from your IDE
   }
