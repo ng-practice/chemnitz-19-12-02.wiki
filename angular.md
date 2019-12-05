@@ -511,4 +511,9 @@ const result = confirm("Are you really an admin?");
 
 Watch your trainers implement lazy loading :-)
 
+## Testing
 
+remova all Karma dependencies:
+```
+npm remove karma karma-chrome-launcher karma-coverage-istanbul-reporter karma-jasmine karma-jasmine-html-reporter
+```
